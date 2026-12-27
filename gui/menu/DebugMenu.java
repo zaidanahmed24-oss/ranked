@@ -4,7 +4,7 @@ import dev.tieredsmp.PluginServices;
 import dev.tieredsmp.gui.Menu;
 import dev.tieredsmp.message.Message;
 import dev.tieredsmp.message.Tags;
-import java.util.random.RandomGenerator;
+import java.util.concurrent.ThreadLocalRandom;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
@@ -50,7 +50,7 @@ public final class DebugMenu extends Menu {
     private void preview(ClickType click) {
         int special = services.settings().ranks().specialRanks();
         int max = services.settings().ranks().maxRank();
-        RandomGenerator random = RandomGenerator.getDefault();
+        ThreadLocalRandom random = ThreadLocalRandom.current();
         int rank = click.isShiftClick() ? 1
                 : click.isRightClick() ? random.nextInt(special + 1, max + 1) : random.nextInt(1, special + 1);
         viewer.closeInventory();

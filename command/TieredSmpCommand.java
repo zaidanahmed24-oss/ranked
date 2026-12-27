@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.OptionalInt;
-import java.util.random.RandomGenerator;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Stream;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -241,7 +241,7 @@ public final class TieredSmpCommand implements TabExecutor {
         }
         int special = services.settings().ranks().specialRanks();
         OptionalInt rank = args.size() < 2
-                ? OptionalInt.of(RandomGenerator.getDefault().nextInt(1, special + 1))
+                ? OptionalInt.of(ThreadLocalRandom.current().nextInt(1, special + 1))
                 : support.readRank(sender, args.get(1));
         if (rank.isPresent()) {
             services.messages().send(sender, Message.DEBUG_PREVIEW, Tags.text("number", rank.getAsInt()));

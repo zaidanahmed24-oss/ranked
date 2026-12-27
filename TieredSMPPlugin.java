@@ -47,13 +47,13 @@ import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.Random;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-import java.util.random.RandomGenerator;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
@@ -158,7 +158,8 @@ public class TieredSMPPlugin extends JavaPlugin {
 
         // ---- Game
         EffectPlayer effects = new EffectPlayer(this, config, profiles);
-        RankManager ranks = new RankManager(config, profiles, new RankRoller(RandomGenerator.getDefault()), log);
+        // Not RandomGenerator.getDefault(): it needs a Java module that is not available on every server.
+        RankManager ranks = new RankManager(config, profiles, new RankRoller(new Random()), log);
         ranks.load(waitFor(profiles.loadRanked()));
         BonusManager bonuses = new BonusManager(config, profiles, new NamespacedKey(this, "rank_health"));
         PlaytimeManager playtime = new PlaytimeManager(config, messages);

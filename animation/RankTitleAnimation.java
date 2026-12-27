@@ -8,7 +8,7 @@ import dev.tieredsmp.effect.SoundEffect;
 import dev.tieredsmp.player.PlayerPreference;
 import java.time.Duration;
 import java.util.List;
-import java.util.random.RandomGenerator;
+import java.util.concurrent.ThreadLocalRandom;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
@@ -75,7 +75,7 @@ public final class RankTitleAnimation implements PlayerAnimation {
     public boolean tick() {
         if (tick < ROLL_TICKS) {
             if (tick % ROLL_FRAME_TICKS == 0) {
-                int number = RandomGenerator.getDefault().nextInt(1, content.maxRank() + 1);
+                int number = ThreadLocalRandom.current().nextInt(1, content.maxRank() + 1);
                 show(Component.text("#" + number, NamedTextColor.GRAY, TextDecoration.BOLD), FRAME_STAY);
                 effects.play(player, SoundCue.REEL_TICK, 0.8f + (float) tick / ROLL_TICKS);
             }
