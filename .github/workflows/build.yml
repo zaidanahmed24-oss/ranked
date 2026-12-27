@@ -1,0 +1,43 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v7
+
+      - name: Put the files in the right place
+        run: |
+          code=src/main/java/dev/tieredsmp
+          mkdir -p "$code"
+          mv admin animation api bonus command config display effect gui "$code/"
+          mv integration inventory message player playtime rank season storage util "$code/"
+          mv PluginServices.java TieredSMPPlugin.java "$code/"
+          mv resources src/main/resources
+          chmod +x gradlew
+
+      - name: Install Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Compile the plugin
+        run: ./gradlew assemble --no-daemon
+
+      - name: Upload the jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: TieredSMP
+          path: build/libs/*.jar
+          if-no-files-found: error
+          
